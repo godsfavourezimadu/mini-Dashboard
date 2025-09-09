@@ -1,0 +1,112 @@
+
+import React from "react";
+import styled from "styled-components";
+
+const DashboardContainer = styled.div`
+  background: #f5f6fa;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding: 20px;
+`;
+
+const DashboardWrapper = styled.div`
+  width: 100%;
+  max-width: 1200px;
+`;
+
+const TopCards = styled.div`
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+  margin-bottom: 20px;
+`;
+
+const Card = styled.div`
+  padding: 15px;
+  border-radius: 10px;
+  color: white;
+  box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.1);
+
+  h3 {
+    font-size: 14px;
+    margin-bottom: 5px;
+  }
+  p {
+    font-size: 22px;
+    font-weight: bold;
+    margin: 0;
+  }
+  span {
+    font-size: 12px;
+    opacity: 0.9;
+  }
+`;
+
+const ChartsWrapper = styled.div`
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 15px;
+`;
+
+const ChartBox = styled.div`
+  background: white;
+  padding: 15px;
+  border-radius: 10px;
+  box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.1);
+
+  h3 {
+    font-size: 14px;
+    margin-bottom: 10px;
+  }
+`;
+
+const Dashboard = () => {
+  return (
+    <DashboardContainer>
+      <DashboardWrapper>
+        {/* Top 4 Cards */}
+        <TopCards>
+          <Card style={{ background: "#3b82f6" }}>
+            <h3>Total Revenue</h3>
+            <p>$847,290</p>
+            <span>+12.5% from last month</span>
+          </Card>
+          <Card style={{ background: "#06b6d4" }}>
+            <h3>Active Users</h3>
+            <p>24,689</p>
+            <span>+8.2% from last week</span>
+          </Card>
+          <Card style={{ background: "#22c55e" }}>
+            <h3>Orders</h3>
+            <p>1,847</p>
+            <span>-2.1% from yesterday</span>
+          </Card>
+          <Card style={{ background: "#6366f1" }}>
+            <h3>Conversion Rate</h3>
+            <p>3.47%</p>
+            <span>+0.3% from last month</span>
+          </Card>
+        </TopCards>
+
+        {/* Chart Section */}
+        <ChartsWrapper>
+          <ChartBox>
+            <h3>Real-time Analytics</h3>
+            <div style={{ height: "200px", background: "#f0f0f0" }}>
+              {/* Placeholder for Line Chart */}
+            </div>
+          </ChartBox>
+          <ChartBox>
+            <h3>Device Analytics</h3>
+            <div style={{ height: "200px", background: "#f0f0f0" }}>
+              {/* Placeholder for Doughnut Chart */}
+            </div>
+          </ChartBox>
+        </ChartsWrapper>
+      </DashboardWrapper>
+    </DashboardContainer>
+  );
+};
+
+export default Dashboard;
